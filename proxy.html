@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; }
+  body { background: #000; overflow: hidden; }
+  #player { width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<div id="player"></div>
+<script src="https://embed.twitch.tv/embed/v1.js"></script>
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var channel = params.get('channel');
+  if (channel) {
+    new Twitch.Embed('player', {
+      channel: channel,
+      width: '100%',
+      height: '100%',
+      parent: [window.location.hostname],
+      muted: false,
+      autoplay: true,
+      layout: 'video'
+    });
+  } else {
+    document.body.innerHTML = '<div style="color:#888;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;">No se especificó un canal</div>';
+  }
+</script>
+</body>
+</html>
